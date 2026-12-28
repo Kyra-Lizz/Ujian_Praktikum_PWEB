@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block judul %}Kategori{% endblock %}
+{% block isi %}
+<h1>Kategori</h1>
+<form method="post" class="baris">
+  <input type="hidden" name="token" value="{{ token }}">
+  <input name="nama" maxlength="50" value="{{ edit.nama if edit else '' }}" placeholder="Nama kategori" aria-label="Nama kategori" required>
+  <select name="jenis" aria-label="Jenis">
+    {% for j in ['pemasukan','pengeluaran'] %}<option {% if edit and edit.jenis == j %}selected{% endif %}>{{ j }}</option>{% endfor %}
+  </select>
+  <button>{{ 'Simpan perubahan' if edit else 'Tambah kategori' }}</button>
+  {% if edit %}<a href="{{ url_for('kategori') }}">Batal</a>{% endif %}
+</form>
+<div class="geser"><table>
+  <tr><th>Nama</th><th>Jenis</th><th>Aksi</th></tr>
+  {% for k in data %}
+  <tr><td>{{ k.nama }}</td><td class="{{ 'masuk' if k.jenis == 'pemasukan' else 'keluar' }}">{{ k.jenis }}</td>
+    <td class="aksi"><a href="{{ url_for('kategori', edit=k.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('hapus_kategori', id=k.id) }}" data-konfirmasi="Hapus kategori ini?">
+        <input type="hidden" name="token" value="{{ token }}"><button class="hapus">Hapus</button>
+      </form></td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

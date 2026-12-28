@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "bagian.html" import ringkas, tabel %}
+{% block judul %}Laporan{% endblock %}
+{% block isi %}
+<h1>Laporan keuangan</h1>
+<form class="baris">
+  <label>Dari <input type="date" name="dari" value="{{ f.dari }}"></label>
+  <label>Sampai <input type="date" name="sampai" value="{{ f.sampai }}"></label>
+  <button>Tampilkan</button> <a href="{{ url_for('laporan') }}">Reset</a>
+</form>
+{{ ringkas(r) }}
+<p>Saldo di atas dihitung dari transaksi pada rentang tanggal yang dipilih.</p>
+<div class="grafik"><canvas id="grafik" data-isi='{{ g|tojson }}'></canvas></div>
+{{ tabel(data, token) }}
+{% endblock %}

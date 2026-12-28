@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% from "bagian.html" import ringkas, tabel %}
+{% block judul %}Dashboard{% endblock %}
+{% block isi %}
+<h1>Dashboard</h1>
+{{ ringkas(r) }}
+<h2>Pemasukan dan pengeluaran per bulan</h2>
+<div class="grafik"><canvas id="grafik" data-isi='{{ g|tojson }}'></canvas></div>
+<h2>Transaksi terbaru</h2>
+{{ tabel(data, token) }}
+{% endblock %}

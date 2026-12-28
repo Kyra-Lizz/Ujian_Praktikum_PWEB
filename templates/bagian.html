@@ -1,0 +1,28 @@
+{% macro ringkas(r) %}
+<section class="saldo">
+  <div><span>Saldo akhir</span><b>{{ r.saldo|rupiah }}</b></div>
+  <div><span>Pemasukan</span><b class="masuk">{{ r.masuk|rupiah }}</b></div>
+  <div><span>Pengeluaran</span><b class="keluar">{{ r.keluar|rupiah }}</b></div>
+  <div><span>Jumlah transaksi</span><b>{{ r.jumlah }}</b></div>
+</section>
+{% endmacro %}
+
+{% macro tabel(data, token, aksi=false) %}
+<div class="geser"><table>
+  <tr><th>Tanggal</th><th>Kategori</th><th>Keterangan</th><th class="kanan">Jumlah</th>{% if aksi %}<th>Aksi</th>{% endif %}</tr>
+  {% for t in data %}
+  <tr>
+    <td>{{ t.tanggal.strftime('%d-%m-%Y') }}</td><td>{{ t.nama }}</td><td>{{ t.keterangan }}</td>
+    <td class="kanan {{ 'masuk' if t.jenis == 'pemasukan' else 'keluar' }}">{{ '+' if t.jenis == 'pemasukan' else '-' }}{{ t.jumlah|rupiah }}</td>
+    {% if aksi %}<td class="aksi">
+      <a href="{{ url_for('form_transaksi', id=t.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('hapus_transaksi', id=t.id) }}" data-konfirmasi="Hapus transaksi ini?">
+        <input type="hidden" name="token" value="{{ token }}"><button class="hapus">Hapus</button>
+      </form>
+    </td>{% endif %}
+  </tr>
+  {% else %}
+  <tr><td colspan="5">Belum ada transaksi yang cocok.</td></tr>
+  {% endfor %}
+</table></div>
+{% endmacro %}

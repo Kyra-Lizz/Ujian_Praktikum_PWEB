@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% from "bagian.html" import tabel %}
+{% block judul %}Transaksi{% endblock %}
+{% block isi %}
+<h1>Transaksi</h1>
+<p><a class="tombol" href="{{ url_for('form_transaksi') }}">Tambah transaksi</a></p>
+<form class="baris">
+  <input name="cari" value="{{ f.cari }}" placeholder="Cari keterangan" aria-label="Cari keterangan">
+  <select name="jenis" aria-label="Jenis">
+    <option value="">Semua jenis</option>
+    {% for j in ['pemasukan','pengeluaran'] %}<option {% if f.jenis == j %}selected{% endif %}>{{ j }}</option>{% endfor %}
+  </select>
+  <select name="kategori" aria-label="Kategori">
+    <option value="">Semua kategori</option>
+    {% for k in kategori %}<option value="{{ k.id }}" {% if f.kategori == k.id|string %}selected{% endif %}>{{ k.nama }}</option>{% endfor %}
+  </select>
+  <button>Terapkan</button> <a href="{{ url_for('transaksi') }}">Reset</a>
+</form>
+{{ tabel(data, token, true) }}
+{% endblock %}

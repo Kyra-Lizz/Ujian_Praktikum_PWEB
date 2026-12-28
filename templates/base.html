@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block judul %}{% endblock %} | Keuanganku</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav>
+    <strong>Keuanganku</strong>
+    {% for ep, nama in [('dashboard','Dashboard'), ('transaksi','Transaksi'), ('kategori','Kategori'), ('laporan','Laporan')] %}
+    <a href="{{ url_for(ep) }}" {% if request.endpoint == ep %}class="aktif"{% endif %}>{{ nama }}</a>
+    {% endfor %}
+  </nav>
+  <main>
+    {% for tipe, pesan in get_flashed_messages(with_categories=true) %}
+    <p class="notif {{ tipe }}" role="status">{{ pesan }}</p>
+    {% endfor %}
+    {% block isi %}{% endblock %}
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

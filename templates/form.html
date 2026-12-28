@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block judul %}{{ 'Edit' if id else 'Tambah' }} transaksi{% endblock %}
+{% block isi %}
+<h1>{{ 'Edit' if id else 'Tambah' }} transaksi</h1>
+<form method="post" class="isian">
+  <input type="hidden" name="token" value="{{ token }}">
+  <label>Tanggal <input type="date" name="tanggal" value="{{ t.tanggal }}" required></label>
+  <label>Kategori
+    <select name="kategori_id" required>
+      <option value="">Pilih kategori</option>
+      {% for k in kategori %}<option value="{{ k.id }}" {% if t.kategori_id|string == k.id|string %}selected{% endif %}>{{ k.nama }} ({{ k.jenis }})</option>{% endfor %}
+    </select>
+  </label>
+  <label>Jumlah (Rp, tanpa titik) <input type="number" name="jumlah" min="1" step="1" value="{{ t.jumlah }}" required></label>
+  <label>Keterangan <input name="keterangan" maxlength="255" value="{{ t.keterangan }}"></label>
+  <div><button>Simpan transaksi</button> <a href="{{ url_for('transaksi') }}">Batal</a></div>
+</form>
+{% endblock %}

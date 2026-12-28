@@ -1,0 +1,29 @@
+:root{color-scheme:dark;--latar:#0f1b24;--panel:#172734;--garis:#2b4152;--teks:#e6eef2;--aksen:#f2c14e;--masuk:#5fd3a6;--keluar:#ff8b7b}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;background:var(--latar);color:var(--teks);font:15px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
+nav{width:220px;flex-shrink:0;background:var(--panel);padding:24px 16px;display:flex;flex-direction:column;gap:4px}
+nav strong{font-size:20px;font-weight:800;margin-bottom:20px}
+nav a{color:var(--teks);text-decoration:none;padding:9px 12px;border-radius:6px}
+nav a.aktif,nav a:hover{background:var(--garis);color:var(--aksen)}
+main{flex:1;min-width:0;padding:28px 32px;max-width:1100px}
+h1{margin:0 0 20px}h2{font-size:17px;margin-top:32px}
+a{color:var(--aksen)}
+.saldo{display:flex;flex-wrap:wrap;gap:16px 40px;border-block:2px solid var(--garis);padding:18px 0;margin:16px 0}
+.saldo span{display:block;opacity:.75}.saldo b{font-size:22px}
+.saldo div:first-child b{font-size:32px;color:var(--aksen)}
+.masuk{color:var(--masuk)}.keluar{color:var(--keluar)}
+.geser{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--garis)}
+.kanan{text-align:right;white-space:nowrap}
+.aksi{display:flex;gap:12px;align-items:center}.aksi form{margin:0}
+input,select,button,.tombol{font:inherit;color:var(--teks);background:var(--panel);border:1px solid var(--garis);border-radius:6px;padding:8px 12px}
+button,.tombol{background:var(--aksen);border-color:var(--aksen);color:var(--latar);font-weight:600;cursor:pointer;text-decoration:none}
+button.hapus{background:none;border-color:var(--keluar);color:var(--keluar);padding:3px 10px}
+:focus-visible{outline:2px solid var(--aksen);outline-offset:2px}
+.baris{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.isian{display:grid;gap:14px;max-width:420px}.isian label{display:grid;gap:4px}
+.notif{padding:10px 14px;border-left:4px solid var(--masuk);background:var(--panel)}
+.notif.gagal{border-color:var(--keluar)}
+.grafik{position:relative;height:280px}
+@media(max-width:720px){body{display:block}nav{width:auto;flex-direction:row;flex-wrap:wrap;padding:12px}nav strong{width:100%;margin:0}main{padding:20px 16px}}
